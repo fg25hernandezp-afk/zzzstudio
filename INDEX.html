@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studiomz | Demo Arquitectura Web Escalable</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* ------------------- CSS (styles/main.css) ------------------- */
+        :root {
+            --color-primary: #FF7F50; /* Coral/Durazno (Cálido y Dinámico) */
+            --color-secondary: #4A4A6A; /* Azul Oscuro (Profesional) */
+            --color-accent: #FFD700; /* Dorado Sutil */
+            --color-bg-light: #F8F8F8;
+            --color-bg-dark: #2C2C40;
+            --color-text-light: #FFFFFF;
+            --color-text-dark: #333333;
+            --font-family: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            background-color: var(--color-bg-light);
+            scroll-behavior: smooth;
+        }
+
+        .section-padding {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        /* --- Botones --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-cta {
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-cta:hover {
+            background-color: #FF6347;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-secondary);
+            border: 2px solid var(--color-secondary);
+            margin-left: 10px;
+        }
+
+        /* --- Header y Navegación --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: var(--color-bg-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--color-secondary);
+        }
+
+        .nav a {
+            margin-left: 25px;
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--color-primary);
+        }
+
+        /* --- Sección Hero --- */
+        .hero-section {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .wave-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-slogan {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-message {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            color: #666;
+        }
+
+        /* --- Barra de Confianza --- */
+        .trust-bar {
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            padding: 15px 5%;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .trust-bar strong {
+            color: var(--color-primary);
+        }
+        
+        /* --- Grid de Servicios --- */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        .service-card .price-range {
+            font-weight: 800;
+            color: var(--color-secondary);
+        }
+
+        /* --- Validaciones y Nosotros --- */
+        .bg-dark {
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-light);
+        }
+
+        .bg-dark h2 {
+            color: var(--color-primary);
+            margin-bottom: 40px;
+        }
+
+        .validations-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .validation-point {
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .validation-point h3 {
+            color: var(--color-accent);
+            margin-bottom: 10px;
+        }
+        
+        .payment-options {
+            margin-top: 20px;
+        }
+
+        .footer {
+            background-color: #222;
+            color: #aaa;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Responsividad básica */
+        @media (max-width: 768px) {
+            .hero-slogan {
+                font-size: 2.5em;
+            }
+            .nav {
+                display: none; /* Simplificación para demo móvil */
+            }
+            .header {
+                justify-content: center;
+            }
+        }
+        /* ------------------- FIN CSS ------------------- */
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Studiomz</div>
+        <nav class="nav">
+            <a href="#servicios" class="nav-link">Servicios</a>
+            <a href="#pagos" class="nav-link">Pagos</a>
+            <a href="#nosotros" class="nav-link">Nosotros</a>
+            <a href="#" class="nav-link btn-secondary" onclick="alert('Autenticación Segura Requerida por Backend.');">Panel Premium</a>
+            <a href="#contacto" class="nav-link btn-primary">Iniciar Proyecto</a>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <canvas id="wave-canvas" class="wave-background"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-slogan">Arquitectura Sólida.<br>Crecimiento Sin Límites.</h1>
+            <p class="hero-message">Transformamos ideas en ecosistemas digitales escalables con ingeniería de alto nivel.</p>
+            <a href="#servicios" class="btn btn-cta" id="cta-button">Ver Catálogo de Servicios <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+
+    <section id="trust-bar" class="trust-bar">
+        <p>Elementos de Confianza: **Certificaciones de Ingeniería** | Métodos: **Stripe Secure** | Garantía: **30 Días**</p>
+    </section>
+
+    <section id="servicios" class="section-padding">
+        <h2>Catálogo de Servicios de Ingeniería</h2>
+        <div id="service-grid" class="service-grid">
+            </div>
+    </section>
+
+    <section id="validaciones" class="section-padding bg-dark">
+        <h2>Validaciones Profesionales: Ingeniería 10x</h2>
+        <div class="validations-container">
+            <div class="validation-point">
+                <h3>Arquitectura Escalar</h3>
+                <p>Diseño con Principios **SOLID** e Inversión de Dependencias (DI), listo para **contenedores Docker**.</p>
+            </div>
+             <div class="validation-point">
+                <h3>QA y Trazabilidad</h3>
+                <p>Procesos rigurosos de QA y repositorios **Git privados** para trazabilidad de código.</p>
+            </div>
+             <div class="validation-point">
+                <h3>Optimización Runtime</h3>
+                <p>Código optimizado a nivel de **V8** (JS) y **CPython** (GIL) para mínimo overhead y rendimiento.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="section-padding">
+        <h2>Quiénes Somos y Nuestro Enfoque</h2>
+        <div class="nosotros-content">
+            <p style="max-width: 800px; margin: 0 auto; text-align: center;">Somos arquitectos de software dedicados a la gestión profunda de recursos computacionales. Nuestra misión es construir sistemas robustos y eficientes cuya eficiencia se decide en la **microarquitectura del runtime**. Lejos del *scripting*, aplicamos una ingeniería rigurosa para asegurar su crecimiento a largo plazo.</p>
+        </div>
+    </section>
+
+    <section id="pagos" class="section-padding bg-light">
+        <h2>Planes de Pago y Seguridad</h2>
+        <p style="max-width: 800px; margin: 0 auto 30px; color: #555;">Aceptamos **Tarjetas (Visa/Mastercard/Amex), PayPal, Transferencias y Criptomonedas**. La política es **50% inicial** para inicio de contrato y **50% final** contra entrega. Para proyectos grandes, se formalizan **contratos legales**.</p>
+        <div class="payment-options">
+            <button class="btn btn-cta" onclick="alert('Simulación de Pasarela de Pago: Redirigiendo a Stripe Secure para Contrato 50%.');">Iniciar Pago Seguro (50% Contrato)</button>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <p>&copy; 2025 Studiomz. Ingeniería de Software Avanzada. | <a href="#" style="color: #aaa;">Política de Privacidad</a></p>
+    </footer>
+
+    <script>
+        // --- DATA SIMULADA DEL CATÁLOGO ---
+        const serviceData = [
+            { 
+                id: 'web_dev', 
+                title: 'Desarrollo Web (Full Stack)', 
+                description: 'Construcción de aplicaciones empresariales escalables con arquitectura desacoplada.', 
+                priceRange: 'USD $5,000 - $20,000+', 
+                link: '#' 
+            },
+            { 
+                id: 'stylization', 
+                title: 'Estilización Web (Performance UX)', 
+                description: 'Optimización del Critical Rendering Path (CRP), animaciones fluidas (60 FPS) y rediseño UI/UX.', 
+                priceRange: 'USD $2,500 - $8,000', 
+                link: '#' 
+            },
+            { 
+                id: 'redesign', 
+                title: 'Rediseño Profesional de Websites', 
+                description: 'Refactorización con principios SOLID y modernización de interfaces legacy, migración segura de código.', 
+                priceRange: 'USD $4,000 - $15,000', 
+                link: '#' 
+            },
+            { 
+                id: 'bots', 
+                title: 'Bots y Automatizaciones (IA)', 
+                description: 'Integración de flujos automáticos y módulos de IA generativa. Uso de Python para concurrencia masiva.', 
+                priceRange: 'USD $3,000 - $12,000+', 
+                link: '#' 
+            }
+        ];
+
+        // --- LÓGICA DE RENDERIZADO DINÁMICO ---
+        function renderServices() {
+            const serviceGrid = document.getElementById('service-grid');
+            serviceGrid.innerHTML = serviceData.map(service => `
+                <div class="service-card">
+                    <h3>${service.title}</h3>
+                    <p>${service.description}</p>
+                    <p class="price-range">Rango Estimado: ${service.priceRange}</p>
+                    <a href="${service.link}" class="btn btn-secondary">Ver Detalles</a>
+                </div>
+            `).join('');
+        }
+
+        // --- ANIMACIÓN DE ONDAS (Optimizado con Canvas) ---
+        const canvas = document.getElementById('wave-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        const waves = [
+            { amplitude: 30, speed: 0.015, offset: 0, color: 'rgba(255, 127, 80, 0.5)' }, // Coral sutil
+            { amplitude: 20, speed: 0.010, offset: 90, color: 'rgba(255, 215, 0, 0.3)' }  // Dorado
+        ];
+
+        function setCanvasDimensions() {
+            width = canvas.width = canvas.parentElement.clientWidth;
+            height = canvas.height = canvas.parentElement.clientHeight;
+        }
+
+        function drawWaves() {
+            ctx.clearRect(0, 0, width, height);
+
+            waves.forEach(wave => {
+                ctx.beginPath();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = wave.color;
+
+                // Empezar en el centro vertical
+                ctx.moveTo(0, height * 0.55); 
+
+                for (let x = 0; x < width; x += 1) {
+                    // Generación de onda senoidal suave
+                    const y = height * 0.55 + wave.amplitude * Math.sin((x + wave.offset) * 0.01 + performance.now() * wave.speed);
+                    ctx.lineTo(x, y);
+                }
+
+                ctx.stroke();
+                // Actualiza el offset para animar la onda (Microtransición)
+                wave.offset += wave.speed * 10; 
+            });
+
+            // Usar requestAnimationFrame para un rendimiento de 60 FPS
+            requestAnimationFrame(drawWaves);
+        }
+
+        // --- INICIALIZACIÓN ---
+        document.addEventListener('DOMContentLoaded', () => {
+            setCanvasDimensions();
+            renderServices();
+            drawWaves(); // Inicia la animación
+
+            // Listener para mantener la responsividad del Canvas
+            window.addEventListener('resize', setCanvasDimensions);
+        });
+    </script>
+</body>
+</html>
